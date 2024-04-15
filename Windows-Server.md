@@ -1,0 +1,1 @@
+Começaremos baixando a versão escolhida da iso para o servidor. A versão escolhida para este tutorial foi a Windows Server 2016. 
