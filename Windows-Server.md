@@ -15,9 +15,12 @@ Depois de instalar o [VirtualBox](https://www.virtualbox.org/wiki/Downloads) abr
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/56a29216-6dab-42a9-aee7-67a7654c142e)
 
-Na Janela que abriu, você ira colocar um nome para a maquina virtual e selecionara a iso que você baixou do [Windows Server 2016](https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2016) e clicara em **próximo**.
+Na Janela que abriu, você ira colocar um nome para a maquina virtual e selecionara a iso que você baixou do [Windows Server 2016](https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2016).
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/399f780f-fa37-497a-b6e4-946812b03519)
+
+Na mesma janela selecione você deve selecionar a edição desktop para ter o explorer na instalação
+
 
 Na proxima tela você escolhera o nome de usuario em uma senha para logar no windows. Depois de escolher é só clicar em **próximo**.
 
