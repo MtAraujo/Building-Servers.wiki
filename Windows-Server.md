@@ -57,6 +57,7 @@ E a primeira coisa que você deve fazer após iniciar o windows server é procur
 
 Após atualizar reinicie a máquina virtual e poderemos começar as configurações necessarias pra construir um windows server útil.
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8bad36ae-74bd-4a25-b28f-1633846db591)
 
 
 
