@@ -1,9 +1,13 @@
-# Começaremos baixando a versão escolhida da iso para o servidor. A versão escolhida para este tutorial foi a Windows Server 2016.
+# Baixando a iso
+
+Começaremos baixando a versão escolhida da iso para o servidor. A versão escolhida para este tutorial foi a Windows Server 2016.
 Para isso entraremos nesse site [Iso windows server 2016](https://www.microsoft.com/pt-br/evalcenter/download-windows-server-2016) e baixaremos a iso.
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/57699967-5205-47c9-9fdf-bd445aedca88)
 
-# Em seguida faremos o download do [VirtualBox](https://www.virtualbox.org/wiki/Downloads) para utilizarmos a iso do windows server.
+# Baixando o VirtualBox
+
+Em seguida faremos o download do [VirtualBox](https://www.virtualbox.org/wiki/Downloads) para utilizarmos a iso do windows server.
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a3cf7a9e-f394-4b11-9792-687cdba96e0d)
 
