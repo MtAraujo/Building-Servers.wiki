@@ -29,7 +29,7 @@ Na proxima tela você escolhera o nome de usuario em uma senha para logar no win
 
 Nessa tela você escolhera a quantidade de memória ram e a quantidade de clocks do processador que a maquina virtual podera utilizar(ela não vai consumir tudo de uma vez, só estará liberado para a utilização se necessário), recomendo utilizar no minimo 2048mb(2 gigas) de ram e 2 cpus. Utilizarei **8 gigas** de ram e **4** cpus(pois minha maquina fisica permite).
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/939972d2-51a3-47dd-8ee7-75403d951359)
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4b5785a5-3537-4405-ae50-b3cc74cf3fcc)
 
 Na proxima tela você escolhera a quantidade de memoria em disco a maquiva virtual poderá utilizar, recomendo deixar o padrão que é **50 gigas.**
 
@@ -45,7 +45,19 @@ A máquina virtual vai ser iniciada após o ultimo passo feito e o sistema opera
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/bfce21ac-ee9b-4dfc-84e7-e3cd048786f4)
 
-Após a instalação ser finalizada a máquina virtual sera reinicializada 
+Após a instalação ser finalizada a máquina virtual sera reinicializada e depois iniciara nessa tela. 
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4da5deb2-3c78-434a-a591-6d72da70f539)
+
+E a primeira coisa que você deve fazer após iniciar o windows server é procurar o menu de atualizações e atualizar seu windows server.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/38e00a23-5238-4921-8e1c-a01e86eff8ee)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/bc079566-de20-4b86-a037-57f5e057decd)
+
+Após atualizar reinicie a máquina virtual e poderemos começar as configurações necessarias pra construir um windows server útil.
+
+
 
 
 
