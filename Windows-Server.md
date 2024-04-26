@@ -21,6 +21,7 @@ Na Janela que abriu, você ira colocar um nome para a maquina virtual e selecion
 
 Na mesma janela selecione você deve selecionar a edição desktop para ter o explorer na instalação
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4486ad5e-f8b4-4c0b-ac52-1f00b8e21b99)
 
 Na proxima tela você escolhera o nome de usuario em uma senha para logar no windows. Depois de escolher é só clicar em **próximo**.
 
