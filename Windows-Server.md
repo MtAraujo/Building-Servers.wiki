@@ -63,6 +63,8 @@ Após atualizar reinicie a máquina virtual e poderemos começar as configuraç�
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8bad36ae-74bd-4a25-b28f-1633846db591)
 
+# Configurando o servidor
+
 
 
 
