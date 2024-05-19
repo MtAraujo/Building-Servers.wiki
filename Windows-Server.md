@@ -65,6 +65,61 @@ Após atualizar reinicie a máquina virtual e poderemos começar as configuraç�
 
 # Configurando o servidor
 
+Iniciaremos modificando o nome do servidor. Entre na tela de local server e lá vai ter a opção c**omputer name**, clicando nela conseguiremos modificar o nome.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c445ebb4-01da-4028-93ce-281294ccf90e)
+
+Após clicar em **computer name** essa tela será aberta, clique em **change** para mudar o nome do servidor.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/dd169bfa-84fa-4b0c-8049-083ff2943756)
+
+Você pode escolher o nome que quiser, recomendamos uma padronização para melhor identificação dos servidores posteriormente.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/41730c39-1f16-4fef-9b61-3e7e4e7d1870)
+
+## Configurando o IIS(web) e o FTP.
+
+### Parte 1: Configurar o IIS (Servidor Web)
+
+Na pagina inicial do server manager, clique em **Add roles and features**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/71d684d7-8c63-4e9d-a608-587f22dc92b4)
+
+Uma tela será aberta, clique em **next** e vamos para a tela seguinte.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/11d7a884-a0f5-4b13-8d3a-9c801419084e)
+
+Selecione **Role-based or feature-based installation** e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c395e0ab-401b-4cee-9fce-3ef49b27b643)
+
+Selecione o servidor onde o IIS será instalado e clique em **Next**. Utilizaremos o padrão que é o servidor que está sendo utilizado.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d3b720c7-2831-42dd-8a9e-b4f3077ef5e0)
+
+Na lista de funções, marque Web Server(IIS).
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/e7a648ee-d7bf-4d35-b9bd-be1e5af8a233)
+
+O assistente pode solicitar a adição de recursos necessários para o IIS. Clique em **Add Features** e depois em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c1593ab0-c7b4-479c-be17-d6b6baaa60c8)
+
+Clique em **Next** nas proximas telas até chegar a opção de instalar.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d5ac6ea3-70b4-4da2-8710-fb949fa0360e)
+
+Clique em **install** e aguarde a instalação ser finalizada.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/607670a1-4340-4a4c-be6c-95814ae344ec)
+
+Após finalizar a instalação, feche a tela e na tela inicial o serviço que foi instalado aparecerá lá.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ea113ba4-33cd-47a5-a74b-3c3015eba2bd)
+
+
+
+
 
 
 
