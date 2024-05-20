@@ -79,7 +79,7 @@ Você pode escolher o nome que quiser, recomendamos uma padronização para melh
 
 ## Configurando o IIS(web) e o FTP.
 
-### Parte 1: Configurar o IIS (Servidor Web) e instalando o FTP
+### Configurar o IIS (Servidor Web) e instalando o FTP
 
 Na pagina inicial do server manager, clique em **Add roles and features**.
 
@@ -122,7 +122,7 @@ Após finalizar a instalação, feche a tela e na tela inicial o serviço que fo
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ea113ba4-33cd-47a5-a74b-3c3015eba2bd)
 
-### Parte 2: Configurar um Site Web
+### Configurar um Site Web
 Escreva IIS na barra de pesquisa do windows e abra o Gerenciador do Internet Information Services (IIS).
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/53c1b00f-5da9-42bc-b1f8-a0b632d0eeb5)
