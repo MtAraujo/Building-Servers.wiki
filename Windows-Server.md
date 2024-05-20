@@ -193,10 +193,267 @@ Adicione os mesmos usuários ou grupos que você configurou nas permissões de c
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8c7a6455-79e8-4143-8e29-22332540f13c)
 
+## Configurando impressoras
+
+### Instalando configurações necessárias para utilizar impressora
+
+Abra o Server Manager. Clique em **Manage** e selecione Add Roles and Features.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b1afe07a-be25-4be7-b036-427e71e5fcb4)
+
+No assistente, selecione Role-based or feature-based installation e clique em **Next**. Selecione o servidor e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7b45cba1-cc44-4dba-9655-b85765f83910)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/353c3bba-1cf5-4f43-a839-26e3b85080af)
+
+Na lista de funções, marque Print and Document Services. Clique em **Next** e depois em **Instalar** para concluir a instalação, (Se pedir clique em Add Features).
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/627bec66-9790-42fa-8054-4af350b34fd2)
+
+### Adicionando uma impressora nova
+
+No Server Manager, vá para Tools e selecione **Print Management**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4bc5ae6d-1e2e-4fff-8f4c-1a01cc257a51)
+
+No **Print Management**, expanda o nó do servidor e clique com o botão direito em **Printers**. Selecione **Add Printer**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/f30b7b9d-4246-491f-8e1a-e40fce2f09a4)
+
+Selecione **Adicionar uma nova impressora usando uma porta existente ou criar uma nova porta** e clique em **Next**. Escolha o tipo de porta apropriado, como **Standard TCP/IP Port**, e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/63d2a6e9-f1a3-4f80-980e-bc6b03cb236b)
+
+Insira o endereço IP ou a porta da impressora e clique em **Next**. O assistente tentará detectar a impressora. Siga as instruções para concluir a configuração da porta.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7b84f2e7-4b20-4577-a313-0086a03137a5)
+
+Selecione o fabricante e o modelo da impressora na lista para conseguir o driver específico. Clique em **Next** e siga as instruções para instalar o driver(Por eu não possuir nenhuma impressora, coloquei uma aleatória da lista).
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/6bfe731f-339e-4316-ba6a-f407e6e51216)
+
+Dê um nome para a impressora e clique em **Next**. Escolha se deseja compartilhar a impressora e forneça um nome de compartilhamento, localização e comentário, se necessário. Clique em **Next** e depois em **Concluir** para adicionar a impressora.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c1ea09f8-2f33-44e5-b444-c8ed062c54e2)
+
+### Compartilhando a impressora
+
+No **Print Management**, clique com o botão direito na impressora recém-adicionada e selecione **Printer Properties**. Vá até a aba **Sharing**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b574d72e-ec7a-48d4-b9aa-8489cd58a926)
+
+Marque **Share this printer**. Dê um nome de compartilhamento e configure os drivers adicionais para diferentes sistemas operacionais, se necessário. Clique em **Apply** e depois em **OK**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/25aed947-af55-41ba-b834-304d1945c8df)
+
+### Configurar Permissões da Impressora
+
+Ainda nas **Printer Properties**, vá até a aba **Security**. Adicione usuários ou grupos que terão acesso à impressora. Configure as permissões (Imprimir, Gerenciar Impressão, Gerenciar Documentos). Clique em **Apply** e depois em **OK**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/9682583f-ef04-4c1b-9d4e-a8e4f4865648)
+
+##  Instalar a Função DHCP
+
+No **Server Manager**, clique em **Manage** e selecione **Add Roles and Features**. No assistente, selecione Role-based or feature-based installation e clique em **Next**. Selecione o servidor e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/cb80f2e7-3966-4e13-b56f-66659f3c56b9)
+
+Na lista de funções, marque **DHCP Server**. Clique em **Next**.
+
+Clique em **Add Features** se necessário.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0043b7a2-80a5-448f-926d-76308d26e7c3)
+
+Para poder utilizar o servidor DHCP precisaremos configurar um ip estático. Para fazer isso clique no icone de internet na barra de tarefas e entre nas configurações de rede.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4a1932a9-2648-438b-8bab-67037e0e7d7d)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/25bdd76a-0d30-4d93-800f-bfe390910d36)
+
+Clique em **ethernet** e depois em **properties** e depois clique duas vezes em Internet Protocol Version 4.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/207a9231-94c2-4f42-8294-27bad6f0b99d)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/cc67cd91-137c-4e6d-824a-0b1f624d81ac)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/48f489cb-f0d0-4810-884d-a9f7176ba16a)
+
+Agora configure o ip de acordo com sua internet.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/29882586-dc7c-4a4a-8f6d-e46fe016a5bc)
+
+Clique em **Install** e aguarde a conclusão da instalação. Após a instalação, clique em **Close**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/00323472-c38b-499d-bf22-e7fe04e34236)
+
+### Configurando o Serviço DHCP
+
+No **Server Manager**, vá para **Tools** e selecione **DHCP**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/26703738-0de4-4d5b-9dce-e55e25cdc71f)
+
+Na consola de gerenciamento DHCP, expanda o nó do servidor DHCP. Clique com o botão direito em "IPv4" e selecione **New Scope**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b113c763-d222-440a-b625-5bf60b05298f)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7307b5a9-b2fe-4c11-8858-a499d5d5aa9d)
+
+Clique em **Next** no assistente de Nova Área de Abrangência.
+
+Nome e Descrição: Insira um nome e uma descrição para a área de abrangência. Clique em "Próximo".
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8f714cb2-e5ae-4856-a6dc-081d8edc53cd)
+
+**Endereço IP Inicial**: Insira o primeiro endereço IP no intervalo.
+**Endereço IP Final**: Insira o último endereço IP no intervalo.
+
+Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/f44969fa-6cc5-40eb-8bc8-d6a70c7fe49f)
+
+Se houver endereços IP que não devem ser distribuídos pelo DHCP, adicione-os nesta tela. Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/f6e0cc28-53a7-49ae-bc3d-1037b057df8c)
+
+Defina a duração do lease (o tempo que um dispositivo pode usar um endereço IP antes de precisar renovar). Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/21e69137-d4b7-4855-a99c-7210e67cf5e6)
+
+Selecione **Yes, I want to configure these options now** e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/e2efa626-f101-48d7-afad-80732e494da3)
+
+Insira o endereço IP do gateway (roteador) padrão e clique em **Add**. Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d49b5251-e899-41e1-8459-b722b2f65f68)
+
+Insira o endereço IP do servidor DNS preferencial e clique em **Add**. Insira o endereço IP do servidor DNS alternativo, se houver, e clique em **Add**. Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/42f27cdb-6640-4f2c-bf06-4a2aaa669d9b)
+
+Se sua rede usa WINS, insira os endereços IP dos servidores WINS, se não  ignore esta tela. Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8040b591-c79e-49f8-9b28-57ea6e32fc89)
+
+Selecione **Yes, I want to activate this scope now** .Clique em **Next** e depois em **Finish** para finalizar a configuração.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/5177591d-3ac6-41c7-9140-24fa55b6b7a1)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8aa0f26c-ef61-4b44-9c73-4d88a43d4460)
+
+## Configurações Adicionais
+
+### Configurar Reserva de Endereços IP
+
+No console DHCP, expanda a área de abrangência que você criou, clique com o botão direito em **Reservations** e selecione **New Reservation**. Insira o nome da reserva, endereço IP, endereço MAC do dispositivo e uma descrição. Clique em **Add** e depois em **OK**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/3eff36e3-b9f6-4e34-88ec-792a490acf9c)
+
+### Configurar Políticas DHCP
+
+No console DHCP, clique com o botão direito na área de abrangência e selecione **New Policy**. Siga o assistente para configurar condições e configurações específicas para diferentes dispositivos ou usuários na rede.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/414b4b6f-c115-430e-b023-a9c3bd3ef264)
 
 
+### Configurar Permissões de Firewall
 
+Certifique-se de que o firewall do Windows está configurado para permitir tráfego DHCP. No **Painel de Controle**, vá para **System and Security** > **Windows Firewall** > **Advanced Settings**.
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4a5aace4-e03e-4615-9b89-c22d77613dfa)
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/fcdb50b2-c0a9-405d-8cc5-33c5af9b9166)
 
- 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/87abcd94-2a0b-463b-9e57-fec8d9b0d984)
+
+Crie regras de entrada e saída para permitir o tráfego nas portas UDP 67 e 68.
+
+Na tela **Assistente de Nova Regra de Saída**, selecione **Port** e clique em **Next**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8668f641-5562-44e1-8384-0953624236bf)
+
+Escolha **UDP** como protocolo. Selecione **Specific local ports** e insira "67, 68". Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/66417191-7b08-4aab-904c-39630b9b71c7)
+
+Selecione **Allow the connection** e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d05d17c1-9942-4eef-b704-9cd0833d9afa)
+
+Marque todas as opções (Domínio, Particular, Pública) para que a regra se aplique a todos os tipos de rede. Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/68f30acd-b986-4282-8358-713d20f6f044)
+
+Dê um nome para a regra, como **Permitir DHCP - UDP 67 e 68 - Saída**. Clique em **Concluir**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ce460a36-b945-4cf1-920f-f7db5edabc8b)
+
+## Instalando o Active Directory Domain Services (AD DS)
+
+### Instalando a função AD DS
+
+No **Server Manager**, clique em **Manage** e selecione **Add Roles and Features**. No assistente, selecione Role-based or feature-based installation e clique em **Next**. Selecione o servidor e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/aa349cdf-7599-4ba4-b0b8-946041c7d2d1)
+
+Selecione o servidor onde você deseja instalar o AD DS e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b30bac3f-62fd-4fc2-8372-45c5baa1d71c)
+
+Clique em **Add Features** se necessário.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/008cecd8-349f-4ebb-8e38-10aca31e9eb1)
+
+Clique em **Next** até a chegar a opção de instalar, espere instalar.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8283348f-35a4-4bd4-a7fc-9cecd9ec2355)
+
+### Promovendo o Servidor a Controlador de Domínio (DC)
+
+No Gerenciador do Servidor, clique no ícone de notificação (o triângulo amarelo) no topo. Clique em **Promote this server to a domain controller**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/794f054e-5ea6-4645-aae7-feb3a4cf1dee)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/82c4c5f2-116b-44e4-b3be-fd795f66c6d8)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d3cfd8d3-4f69-4fc6-b676-a7c763ca2580)
+
+Se este é o primeiro controlador de domínio na rede, selecione **Add a new forest**. Digite o nome do domínio raiz (por exemplo, "exemplo.local") e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/5ad05eff-e3f7-4c1d-ab95-81cbb692a512)
+
+Escolha o nível funcional do domínio e da floresta (Windows Server 2016 é recomendado). Insira uma senha para o modo de restauração dos serviços de diretório (Directory Services Restore Mode - DSRM). Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/caab2e49-1dea-4d29-9d0d-ecc1f18f2e6a)
+
+Deixe as configurações padrão e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/bcca881a-c036-4945-a630-92c3fc0b7734)
+
+Deixe os caminhos padrão para o banco de dados, arquivos de log e SYSVOL. Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/76e1a7fe-6e76-4d53-9627-02f8c5991b0f)
+
+Revise as configurações e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4b05ce6a-8241-4e1d-8ba5-e8d61be060f2)
+
+O assistente verificará se há pré-requisitos atendidos. Após a verificação, clique em **Install**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/75df7167-1559-4582-8db3-c336342be980)
+
+Após a conclusão da instalação, o servidor será reiniciado automaticamente.
+
+## Configurando o Acesso do Cliente
+
+No cliente, abra "Configurações de Rede" e configure um endereço IP estático na mesma sub-rede do servidor AD DS. Configure o DNS preferencial para o endereço IP do servidor AD DS.
+
+No cliente, abra **Painel de Controle** > **Sistema e Segurança** > **Sistema**. Clique em **Advanced system settings** no painel esquerdo. Na aba **Computer Name**, clique em **Change**.
+
+Selecione **Domain** e insira o nome do domínio que você configurou. Clique em **OK**.
+
+Quando solicitado, insira as credenciais de um usuário com permissões para adicionar computadores ao domínio (geralmente, um administrador de domínio).
+Clique em **OK**.
+
+Após ingressar no domínio, reinicie o computador cliente.
