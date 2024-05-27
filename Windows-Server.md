@@ -165,33 +165,68 @@ Pronto você agora tem o **IIS** e o **FTP** configurados no seu servidor, em se
 
 ## Configurando o compartilhamento de arquivos
 
-Certifique-se de que todos os computadores que compartilharão arquivos estejam no mesmo grupo de trabalho ou domínio.
+Abra o Server Manager. Clique em **Manage** e selecione Add Roles and Features. No assistente, selecione Role-based or feature-based installation e clique em **Next**. Selecione o servidor e clique em **Next**.
 
-Navegue até o local onde deseja criar a pasta compartilhada. Clique com o botão direito no espaço vazio e selecione **Novo** --> **Pasta**. Dê um nome apropriado à pasta (por exemplo, **Compartilhamento**).
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7f6abf5d-34e4-4a3c-92f2-453c2bdbaa85)
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ea39dbfe-9cec-46ad-9b57-f254bdf2dcb8)
+Na lista de funções, marque **File and Storage Services**. Expanda "Serviços de Arquivo e iSCSI" e marque **File Server**.
+Clique em **Next**.
 
-Clique com o botão direito na pasta que você criou e selecione **Propriedades**. Vá até a aba **Compartilhamento** e clique em **Compartilhamento Avançado**.
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/82c9deaf-7922-4735-b4ec-0342b77752b4)
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/5f452ea5-3bd5-4161-8459-838e0d716215)
+Clique em **Add Features** quando solicitado e clique em **Próximo**. Clique em **Install** e aguarde a conclusão da instalação. Após a instalação, clique em **Close**.
 
-Marque a opção **Compartilhar esta pasta**. Clique em **Permissões**.
+No Server Manager, vá para **File and Storage Services**.
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1db2ab5f-d680-488d-a917-130a15a9072e)
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b8aefa1a-ec12-4b26-8886-a9f8c60624e9)
 
-Na janela de permissões, você pode adicionar usuários ou grupos que terão acesso à pasta. Selecione os usuários/grupos desejados e configure as permissões (Leitura, Alteração, Controle Total). Clique em **Aplicar** e depois em **OK**.
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/47cdc77d-6882-4c1a-9e03-df9394f7305f)
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/410e9fe5-9ae9-4b35-99f9-4f5dbe5c4a35)
+Na seção **File Servers**, selecione o servidor onde o compartilhamento será configurado. Clique com o botão direito no servidor e selecione **New Share**.
 
-### Configurar Permissões NTFS
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/649ac533-63a1-4ca4-a3d6-c72f82d2a904)
 
-Volte às propriedades da pasta, mas desta vez vá para a aba **Segurança**. Clique em **Editar** para alterar as permissões.
+No Assistente de Novo Compartilhamento, selecione o tipo de compartilhamento adequado:
+
+* Compartilhamento SMB Rápido (SMB Share Quick): Configuração rápida para compartilhamento básico.
+* Compartilhamento SMB Avançado (SMB Share Advanced): Configuração avançada com mais opções de controle.
+
+Selecione a opção desejada e clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/dcea1d08-4ad0-487b-864c-7d4162725211)
+
+Escolha o caminho da pasta a ser compartilhada em Custom Path: Selecione **Type a custom path** e navegue até a pasta desejada ou crie uma nova pasta. Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/e91dfe74-940e-410a-ba6a-05f6607614e1)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/bb83d66d-0cc6-4712-810f-044312a9c44b)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0d5734ee-1c45-4214-8c2f-b12ef03dd188)
+
+Insira um nome para o compartilhamento. O nome do compartilhamento será usado pelos usuários para acessar a pasta compartilhada. Clique em **Next**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4dd38aa6-04ef-4727-93cd-0bdb5a6e7754)
+
+Configure as permissões de compartilhamento conforme necessário: Clique em **Customize Permissions** para definir permissões específicas para usuários e grupos. Clique em **Próximo**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/9a608312-b604-48bd-9d09-59dfcd9626a4)
+
+Configure opções adicionais, como cotas de uso e criptografia, se necessário. Clique em **Next**.
+
+Revise as configurações e clique em **Create**. Aguarde a conclusão da criação do compartilhamento e clique em **Close**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b8ef8c3d-6002-4362-87c4-6e3836b348e0)
+
+### Configurarando Permissões de Segurança
+
+Navegue até a pasta compartilhada no Explorador de Arquivos. Clique com o botão direito na pasta e selecione **Properties**. Vá para a aba **Segurança**. Clique em **Editar** para alterar as permissões.
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/5cad64a2-bb1c-43bd-9ac4-08f2d0523f20)
 
 Adicione os mesmos usuários ou grupos que você configurou nas permissões de compartilhamento. Configure as permissões NTFS (Leitura e Execução, Modificar, Controle Total) conforme necessário. Clique em **Aplicar** e depois em **OK**.
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8c7a6455-79e8-4143-8e29-22332540f13c)
+
 
 ## Configurando impressoras
 
