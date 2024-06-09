@@ -77,7 +77,7 @@ Na proxima tela você vai configurar o usuario root do sistema, coloque as infor
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4ea2dff5-2727-4cb0-8c2d-fd3f5a799dab)
 
-Pule a proxima tela do Ubuntu Pro e a tela de instalação do SSH pois não faremos uso deles. 
+Pule a proxima tela do Ubuntu Pro e a tela de instalação do SSH pois faremos instalação manual do SSH em breve. 
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7536729e-c832-4cb7-9c9e-a01ca871c841)
 
@@ -98,6 +98,250 @@ Após reiniciar, será pedido o usuario e a senha que foram criados anteriorment
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ddee50db-8ba4-469b-b727-c4078b99e2d3)
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/aa1415d3-7ca7-4dde-9f46-09d8c3ed6603)
+
+# Configurando o servidor
+
+## Instalando Utilitários
+
+### Net-tools
+
+Antes de começarmos a instalar os serviços do servidor, vamos instalar alguns utilitarios. Iniciaremos instalando o net-tools utilizando o comando **sudo apt install net-tools**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/53192572-ce09-48e0-905a-1db5d8128459)
+
+### Inetutils-ping
+
+Agora instalaremos o Inetutils-ping com o comando **sudo apt install inetutils-ping**, aperte **Y** quando for necessário e de **Enter**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d337403d-646a-49ec-9c79-9b2a8bd1253c)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1e22e37f-4075-4bec-b96a-e1e5c8a4525c)
+
+### OpenSSH
+ 
+Instalaremos o SSH com o seguinte comando **sudo apt install openssh-server**, aperte o **Y** e **Enter** para completar a instalação.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/e9c67315-baf6-4fbe-b26f-a90db58f37eb)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b72cdc3d-506a-48af-b964-bd78cd781d89)
+
+Agora iremos editar um arquivo de configuração para que o SSH funcione perfeitamente. Utilizando o comando **nano /etc/ssh/sshd_config**
+entraremos no arquivo que iremos editar
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a3a6e028-c34d-4b88-8baf-94274b3525c4)
+
+Vá na linha que está escrito **#Port 22** e retire o **#**. Pode deixar a porta padrão do SSH ou escolher uma porta de sua preferência. Vou usar a porta padrão do SSH. Utilize o **CTRL + O** para salvar e o **CTRL + X** para sair do arquivo.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4513048a-1dc3-421a-9072-aa63b32e97c1)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/259dca88-3aa8-45c2-ae1b-cdb05f1d3fdd)
+
+Agora iremos reiniciar o serviço SSH com o seguinte comando **/etc/init.d/ssh restart**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/6c02fe5b-725f-44af-ba1f-65d87c9e3ed1)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a6520b64-a39b-4ad9-a3f1-bf53617ac3ef)
+
+Pronto o OpenSSH está instalado.
+
+## Configurando o serviço Apache
+
+Para instalar o Apache e sua documentação, vamos utilizar o seguinte comando: **sudo apt-get install apache2 apache2-doc**, depois de utilizar o comando a senha do usário root vai ser requisitada, só colocar a senha que você escolheu que o comando sera executado com exito.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/df376f4e-d201-4aba-9f2b-71869f0eee29)
+
+Depois que começar a instalar o apache, vai aparecer uma opção de continuar ou não com a instalação digite **Y** e aperte **Enter** no console para confirmar e continuar a instalação.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1aa6a65a-83e2-4cf0-90dc-9da450e2079e)
+
+Após finalizar a instalação podemos verificar se a instalação foi concluida com sucesso digitando **sudo systemctl status apache2** no console.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/e1c76b32-6749-4138-9779-93c6964253ee)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/6567f15c-7d3e-4aee-8938-792c30224722)
+
+Após utilizar o comando teremos esta tela que confirma que o apache foi instalado com sucesso. Após verificar o sucesso da instalação aperte *ctrl + c** para sair do comando.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0d5a60ba-1e76-4d53-9259-aa56bd61b383)
+
+## Instalando o serviço DNS
+
+Iniciaremos instalando o servidor bind9 que será necessario para utilizar o DNS, para instalarmos ele digitaremos no console o seguinte comando **sudo apt-get install bind9 bind9utils**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/648ef458-a375-4153-9831-72483a210b57)
+
+Aperte **Y** e **Enter** para continuar.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ee3843a8-3dd7-4978-a88f-02a06c16f759)
+
+Agora iremos configurar os arquivos do bind9. Comece entrando na pasta do bind com o comando **sudo cd /etc/bind**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/9addb727-4889-4f18-8e74-2fa644bd874d)
+
+Agora iremos editar o primeiro arquivo de configuração, utilizando o comando **sudo nano named.conf.local** entraremos no arquivo e poderemos editar seu conteudo.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b655d343-2b6a-487e-badc-9e6bcfe96c92)
+
+Para começar escreveremos no arquivo o seguinte texto
+**zone "matheustavares.com" {
+
+type master;
+
+file "/etc/bind/db.matheustavares.com";
+
+};**
+
+Utilizei meu nome, então coloque o seu nome no lugar de **matheustavares**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ba2eb76a-a24b-4d53-8b58-7eed79435d2d)
+
+Agora iremos fazer a zona reversa, primeiro salve o arquivo com o **CTRL + X** e depois **Y** e escreva o comando ifconfig no terminal para ver o ip do servidor porque vamos precisar dele para a proxima etapa.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2e6a75a8-1ee1-4e52-9769-a318eea2953d)
+
+Onde tem escrito **inet** é onde iremos retirar o ip. Utilizaremos o primeiro ip, meu ip é **10.0.2.15** mas so utilizaremos o **10.0.2** e iremos utilizar ele ao contrario então sera **2.0.10**. Agora que sabemos o ip voltaremos ao arquivo que estavamos configurando anteriormente com o comando **sudo nano named.conf.local** e inseriremos no arquivo o seguinte texto
+
+**zone "2.0.10.in-addr.arpa" {
+
+type master;
+
+file "/etc/bind/db.2.0.10.in-addr.arpa";
+
+};**
+
+Depois de inserir o texto no arquivo salve o mesmo com o **CTRL + X**. Agora iremos configurar o proximo arquivo, entre no arquivo com o seguinte comando **sudo nano /etc/bind/named.conf.options**
+ 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0ccfe59c-0535-464d-a90e-d25e4875d2fd)
+
+Retire os comentarios que é a barra dupla(//) do seguinte texto 
+
+forwarders {
+
+0.0.0.0;
+
+};
+
+E insira um DNS real no lugar do **0.0.0.0**, alguns exemplos de DNS reais são o **8.8.8.8** e o **1.1.1.1** utilizarei o segundo neste tutorial. Salve com o **CTRL + X** e depois **Y**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/880d7cdf-260e-40a8-af7d-f5c206972e6a)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/9f995b1a-165e-47d6-822e-ca188909c1e2)
+
+Para facilitar a configuração do proximo arquivo, copie um arquivo pronto para o arquivo que você criou anteriormente. Faremos isso com o seguinte comando **cp db.local db.matheustavares.com**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/3db6188d-e701-4424-9b7b-60004e658c74)
+
+Agora entre no arquivo que você fez anteriormente com seu nome o **db.matheustavares.com** é o que eu criei. Entraremos no arquivo com o comando **nano /etc/bind/db.seunome.com**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8e8c939d-4a52-4bee-8a1f-b46909d8d9d5)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c0b850e6-6aa4-4023-8c14-be6857b453c3)
+
+Agora iremos editar o arquivo com o seguinte texto
+
+$TTL 604800 ;
+
+@ IN SOA servidor.matheustavares.com. root.matheustavares.com.(
+
+ 2; Serial
+
+ 604800 ; Refresh
+
+ 86400 ; Retry
+
+ 2419200 ; Expire
+
+ 604800 ) ; Negative Cache TTL
+
+;
+
+@ NS servidor.matheustavares.com.
+servidor A 10.0.2.15
+www. A 10.0.2.15
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0146fa93-2e4d-44b3-b925-2488e3a36a21)
+
+Troque o nome do servidor(matheustavares) e o ip da maquina (10.0.2.15) pelo seu próprio. Salve o arquivo com o **CTRL + X** e **Y**.
+
+Agora copie o proximo arquivo pronto para o arquivo da zona reversa com o comando **cp /etc/bind/db.0 /etc/bind/db.2.0.10.in-addr.arpa** e entre no arquivo da zona reversa com o comando **nano /etc/bind/db.2.0.10.in-addr.arpa**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a67c6e05-442a-416d-b278-177e70c102ef)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1d8c616e-97e6-4838-9569-698ae8ceafc7)
+
+O arquivo da zona reversa deverá estar com este seguinte texto
+
+$TTL 604800 ;
+
+@ IN SOA servidor.matheustavares.com. root.matheustavares.com.(
+
+ 2; Serial
+
+ 604800 ; Refresh
+
+ 86400 ; Retry
+
+ 2419200 ; Expire
+
+ 604800 ) ; Negative Cache TTL
+
+;
+
+@ IN NS servidor.matheustavares.com.
+15 IN PTR servidor.matheustavares.com.
+15 IN PTR www
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/fd410161-d9ed-49a8-adad-c243b9a89646)
+
+ Salve o arquivo com o **CTRL + X** e **Y**. Reinicie o serviço com o comando **sudo /etc/init.d/named restart**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0bc47892-055d-485d-8ee4-29c59102d5f8)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/875f7a0d-9404-4079-b259-b325fa112a1c)
+
+Utilize o comando **sudo /etc/init.d/named status** para verificar o status do servidor.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ce693486-d82a-4419-9bb4-fe660a742c7c)
+
+Agora entre no arquivo **resolv.conf** com o comando **sudo /etc/resolv.conf**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ea081c01-5e01-42c4-9b0b-143979e922ce)
+
+Apague as duas linhas abaixo de **nameserver** e coloque o ip da maquina(10.0.2.15) no lugar do ip que esta escrito em nameserver e salve com o **CTRL + X** e **Y**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8c535f27-f13a-4549-9eb3-310e0b5f68bc)
+
+Agora entre no arquivo **hosts** com o comando **sudo /etc/hosts**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c483761c-6a74-489d-93ca-ed190b1ac5f2)
+
+Abaixo do segundo ip, coloque o ip da maquina(10.0.2.15) e o endereço do servidor(www.matheustavares.com) e salve com o **CTRL + X** e **Y**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a18b24ce-0d0c-4fc5-883f-29de808dc2a3)
+
+Para verificar se funcionou, instale o links com o seguinte comando **sudo apt install links**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/21196664-a9fe-408c-85bd-8d95a0782e90)
+
+Agora escreva **links** no terminal e aperte **esc** para aparecer o menu.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/335f418d-eb92-41b9-a365-a8295030f5f8)
+
+Agora aperte enter em **file** e depois em **go to url** e coloque o url(www.matheustavares.com) que você editou nos arquivos anteriores.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/f9c3e44a-fddc-48a2-ab8a-2d60ee0081e8)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d0f60917-cf3e-4b22-848f-1ef8ec44556e)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/22691afb-5dc9-498c-935c-ce34d7157d2d)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/40b0fac0-3c0f-4a13-8472-57452cad1081)
+
+
+
+
+
+
 
 
 
