@@ -337,17 +337,76 @@ Agora aperte enter em **file** e depois em **go to url** e coloque o url(www.mat
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/40b0fac0-3c0f-4a13-8472-57452cad1081)
 
+## Instalando o Servidor FTP
 
+Começaremos instalando o ProFTPd com o seguinte comando **sudo apt-get install proftpd**.
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/9c9851a7-3eaf-4009-9741-b063c624947c)
 
+Entre no arquivo de configuração do **proftpd** com o seguinte comando **sudo nano /etc/proftpd/proftpd.conf**.
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/016b12f1-fb89-4044-ac45-12b315a69f8d)
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/e6c42e89-7af2-46e1-9298-4cf4cf0e0a5e)
 
+Dentro do arquivo você vai alterar as seguintes linhas: em ServerName "**Coloque seu nome aq**" você vai colocar seu nome no lugar de Debia, Retire o comentario da linha DefaultRoot ~ e em **MaxInstances** altere de 30 para 5(talvez você tenha que procurar mais abaixo no arquivo para achar cada linha).
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1f8f46d4-ceda-4154-9670-3d08c5e809ea)
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1006a4fd-e156-477c-b201-6c882777cccf)
 
+Se você quiser limitar a taxa de tranferência do servidor você pode colocar o seguinte texto no final do arquivo: **TransferRate RETR 8:10**.
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/443666f5-0cc0-4da9-bd78-e30fc38334fc)
 
+Altere a linha **ShowSymlinks** para off. 
 
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/befb2c3a-5963-4563-8890-213abe5ddb52)
+
+Retire o comentario da linha **RequireValidShell**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d3d5fc87-4a46-4d0d-99fb-dbcbe3c6e89d)
+
+Adicione no **RootLogin off** final do arquivo. 
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8353b52f-c673-4abb-932f-93dcdf38417e)
+
+Retire o comentário de toda a tag **<Anonymous ~ftp>**. Salve e feche o arquivo.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/eb410698-8d23-46a6-9e50-6286cd3e5e7b)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/faeedba8-3006-48f7-8656-b6f799c0ce8e)
+
+Reinicie o serviço com o comando **/etc/init.d/proftpd restart**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7f52316b-b3e6-41ac-884e-32bca05e251a)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/918f1b34-5040-4c8e-a8ed-c0f8167ddbe6)
+
+Use o comando status para verificar se o serviço está funcionando **/etc/init.d/proftpd status**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b6b6a1d5-6243-44ae-9518-6a91d982c447)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/de826d7c-77bf-432e-9f2b-f3d8f4f24b4f)
+
+Crie um usuario ftp agora, utilizando o comando **sudo adduser usuarioftp1** você pode mudar o nome do usuario(usuarioftp1) para o que você quiser, coloque uma senha para o usuario, repita a senha e dê um nome para esse usuario ser facilmente reconhecido.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/42df195c-c404-428c-9e8a-a39c78265f08)
+
+Por segurança é recomendado criar uma pasta separada para o usuário, para isso utilizaremos o comando **sudo mkdir /home/usuarioftp1/ftp** para criar a pasta. 
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/5547a0c9-3516-47e5-b0c1-d15caec9fc00)
+
+Agora iremos alterar uma configuração para impedir que o usuarioftp1 utilize outros locais no sistema, primeiro entraremos no arquivo passwd com o comando **sudo nano /etc/passwd**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/fcd2b540-1b9d-419f-88f1-f78df3114839)
+
+Iremos na linha do usuarioftp1 que será a ultima ja que você acabou de criar o usuario. Você vai alterar a linha para **usuarioftp1:x:1001:1001:ftp user 1,,,,:/home/usuarioftp1/ftp:bin/nologin**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b4fce83e-d698-4cf4-927c-0ce1066695de)
+
+Utilize os comandos em sequencia agora, para retirar a propriedade da pasta do usuarioftp1 do root do sistema, primeiro entre na pasta do usuario com o comando **cd /home/usuarioftp1** e depois utilize o comando **chow usuarioftp1:usuarioftp1 ftp** e utilize o comando **chmod 770 ftp** para que só o usuarioftp1 tenha acesso a pasta
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1eab93d7-911a-4849-9817-7e3793506838)
 
 
