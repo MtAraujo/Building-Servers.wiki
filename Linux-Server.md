@@ -197,17 +197,20 @@ Utilizei meu nome, então coloque o seu nome no lugar de **matheustavares**
 
 Agora iremos fazer a zona reversa, primeiro salve o arquivo com o **CTRL + X** e depois **Y** e escreva o comando ifconfig no terminal para ver o ip do servidor porque vamos precisar dele para a proxima etapa.
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2e6a75a8-1ee1-4e52-9769-a318eea2953d)
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c28ddf2c-1344-4561-885b-932e0c82205f)
 
-Onde tem escrito **inet** é onde iremos retirar o ip. Utilizaremos o primeiro ip, meu ip é **10.0.2.15** mas so utilizaremos o **10.0.2** e iremos utilizar ele ao contrario então sera **2.0.10**. Agora que sabemos o ip voltaremos ao arquivo que estavamos configurando anteriormente com o comando **sudo nano named.conf.local** e inseriremos no arquivo o seguinte texto
+Onde tem escrito **inet** é onde iremos retirar o ip. Utilizaremos o primeiro ip, meu ip é **192.168.0.3** mas so utilizaremos o **192.168.0** e iremos utilizar ele ao contrario então sera **0.168.192**. Agora que sabemos o ip voltaremos ao arquivo que estavamos configurando anteriormente com o comando **sudo nano named.conf.local** e inseriremos no arquivo o seguinte texto
 
-**zone "2.0.10.in-addr.arpa" {
+**zone "0.168.192.in-addr.arpa" {
 
 type master;
 
-file "/etc/bind/db.2.0.10.in-addr.arpa";
+file "/etc/bind/db.0.168.192.in-addr.arpa";
 
 };**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/3d473cd5-0268-4cab-98f5-e1c727b0c21c)
+
 
 Depois de inserir o texto no arquivo salve o mesmo com o **CTRL + X**. Agora iremos configurar o proximo arquivo, entre no arquivo com o seguinte comando **sudo nano /etc/bind/named.conf.options**
  
@@ -255,19 +258,21 @@ $TTL 604800 ;
 
 ;
 
-@ NS servidor.matheustavares.com.
-servidor A 10.0.2.15
-www. A 10.0.2.15
+@ IN NS servidor.matheustavares.com.
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0146fa93-2e4d-44b3-b925-2488e3a36a21)
+servidor IN A 192.168.0.3
 
-Troque o nome do servidor(matheustavares) e o ip da maquina (10.0.2.15) pelo seu próprio. Salve o arquivo com o **CTRL + X** e **Y**.
+www. IN A 192.168.0.3
 
-Agora copie o proximo arquivo pronto para o arquivo da zona reversa com o comando **cp /etc/bind/db.0 /etc/bind/db.2.0.10.in-addr.arpa** e entre no arquivo da zona reversa com o comando **nano /etc/bind/db.2.0.10.in-addr.arpa**
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4c830084-05f9-428f-befe-6d9206673da8)
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a67c6e05-442a-416d-b278-177e70c102ef)
+Troque o nome do servidor(matheustavares) e o ip da maquina (192.168.0.3) pelo seu próprio. Salve o arquivo com o **CTRL + X** e **Y**.
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1d8c616e-97e6-4838-9569-698ae8ceafc7)
+Agora copie o proximo arquivo pronto para o arquivo da zona reversa com o comando **cp /etc/bind/db.0 /etc/bind/db.0.168.192.in-addr.arpa** e entre no arquivo da zona reversa com o comando **nano /etc/bind/db.0.168.192.in-addr.arpa**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0457102b-e267-4bb1-82eb-c1833e5a29aa)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/296b2b7f-6905-4270-adb4-8fe163d50019)
 
 O arquivo da zona reversa deverá estar com este seguinte texto
 
@@ -288,12 +293,14 @@ $TTL 604800 ;
 ;
 
 @ IN NS servidor.matheustavares.com.
-15 IN PTR servidor.matheustavares.com.
-15 IN PTR www
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/fd410161-d9ed-49a8-adad-c243b9a89646)
+03 IN PTR servidor.matheustavares.com.
 
- Salve o arquivo com o **CTRL + X** e **Y**. Reinicie o serviço com o comando **sudo /etc/init.d/named restart**
+03 IN PTR www
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/dc25efb7-d55c-4eec-ab8e-1ca37dc1c13a)
+
+Salve o arquivo com o **CTRL + X** e **Y**. Reinicie o serviço com o comando **sudo /etc/init.d/named restart**
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/0bc47892-055d-485d-8ee4-29c59102d5f8)
 
