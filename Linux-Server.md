@@ -416,4 +416,148 @@ Utilize os comandos em sequencia agora, para retirar a propriedade da pasta do u
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1eab93d7-911a-4849-9817-7e3793506838)
 
+Agora iremos verificar se o servidor FTP está funcionando, irei entrar no explorer da minha maquina fisica e testar. Coloque **ftp://192.168.0.3** na barra de tarefas e verifique se está funcionando o modo anonimo.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7b04d7f4-fb92-4b1e-bb88-a8ad1ac9e035)
+
+Está funcionando, agora iremos verificar se o usuario que foi criado está funcionando. Clique com o botão direito no explorer dentro da pasta do ftp. Clique em mostrar mais opçoes e depois clique em logar como. Coloque o login do usuario e a senha que foram cirados anteriormente.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/3b41f97f-46d2-49f2-8e24-4b0e003cf544)
+
+Verificamos que o servidor FTP está funcionando e que o usuário também esta funcionando.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/233778ba-854c-4fd3-a485-e0cc865565b6)
+
+## Configurando o SAMBA
+
+Vamos começar instalando o pacote do samba utilizando o seguinte comando no terminal **sudo apt-get install samba samba-common** e aperte **Y** para continuar.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/07b901e4-d546-4ba7-85c8-8bd9b0e8552c)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2cd95882-6931-4bda-a8ee-861b37b2d212)´
+
+Agora iremos configurar o samba, para isso entraremos no arquivo de configuração com o seguinte comando **sudo nano /etc/samba/smb.conf**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1d0d2862-a3be-4ed3-b975-2c88dc4428f3)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8bd7b44f-9696-468a-b661-3e01b2bb87ab)
+
+Procure **usershare allow guests = yes** e apague tudo que tiver após ele, adicione **netbios name = ifma_matheustavares** e **security = user** na tag global(que fica no inicio do arquivo), mude o workgroup para **ifma_matheustavares** e server string para **Servidor dos Matheus**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/f3107d15-8405-49af-9af9-508f1285a95d)
+
+Onde tiver **matheustavares** ou **Matheus** insira seu nome. Em seguida insira este texto no final do arquivo
+
+[printers]
+
+comment = Compartilhando as Impressoras
+
+browseable = no
+
+path = /var/tmp
+
+print ok = yes
+
+guest ok = yes
+
+read only = yes 
+
+create mask = 0700
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a2abacac-5038-4757-b445-d82d735f2795)
+
+Em seguida insira este texto no final do arquivo.
+
+[public]
+
+path = /home/samba
+
+guest ok = yes
+
+browseable = yes
+
+writeable = yes
+
+printable = no
+
+create mask = 0777
+
+force create mode = 0777
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/aa8b2003-f187-48b3-8b4f-b3db7bd3cd60)
+
+Salve o arquivo com o **CTRL + X** e **Y** e vá em home com o comando **cd /home**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/aa3b1816-d3a7-437e-9c75-24cc88fcd537)
+
+Crie a pasta samba no diretório com o comando **mkdir samba**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/174a461a-09af-4a11-b604-e1a0966c2901)
+
+Dê todas as permissões para o diretório com o comando **chmod 777 samba** e depois volte para o arquivo de configuração do samba com os seguintes comandos **cd /etc/samba** e depois **nano smb.conf**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a39c0a16-2c3d-4e88-b2f0-5f6de628425c)
+
+Agora insira este texto no arquivo.
+
+[homes]
+
+Comment = Diretórios dos usuários registrados.
+
+path = /home/%U
+
+valid users = %U
+
+hosts allow = 192.168.0.3, 192.168.1.10
+
+read only = Yes
+
+create mask = 0700
+
+directory mask = 0700
+
+browseable = No
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a8e6c881-cf6f-4d18-af17-cf65a67aa696)
+
+E por fim insira o seguinte texto 
+
+[alunosifma]
+Comment = Diretórios dos alunos
+path = /var/samba/alunosifma
+valid users = matheus, lailla
+create mask = 0777
+force create mode = 0777
+guest ok = yes
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a566c071-3620-46d5-9653-0da866d10947)
+
+Salve com o **CTRL + X** e **Y** e vá no diretório **var** e crie o diretório **samba** com o seguinte comando **cd /var** e depois **mkdir samba** para criar o diretório dos alunos **cd /samba** e crie o diretorio com o comando **mkdir alunos** e depois dê permissão para o diretório alunos com o comando **chmod 777 alunos**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2de6da0a-cf50-421e-857b-f1c71323d970)
+
+Aplique a recursividade no diretório samba seguindo esses passos, primeiro saia do diretório com o comando **cd ..** e depois de a permissão com o comando **chmod -R 777 samba**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b7412466-1005-4ce9-9886-489d2eb6dc0e)
+
+Agora reinicie o SAMBA com o comando **/etc/init.d/smbd restart** e verifique se o serviço está funcionando com o comando **/etc/init.d/smbd status**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1081bdb3-d731-40fb-943e-f6b5510309df)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/16f28b27-fe09-4522-83f8-5b3a7157ad61)
+
+### Testando o SAMBA
+
+Para testar o SAMBA aperte **windows + R** na sua máquina windows e digite **\\192.168.0.3\** na janela que foi aberta(digite seu ip no lugar de 192.168.0.3).
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/309adaf2-f229-4eff-8982-858c7ef00ade)
+
+Esta tela de login vai ser aberta, coloque seu login e senha do servidor que você decidiu no inicio deste tutorial.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/dacd07c7-1c46-4ce8-b84f-19e0cee514ca)
+
+Agora você vai ver esta tela e confirmar que o SAMBA está funcionando.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/58f3b257-2d61-4be9-99ec-c322c35de2aa)
+
 
