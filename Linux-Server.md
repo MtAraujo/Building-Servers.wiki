@@ -314,17 +314,17 @@ Agora entre no arquivo **resolv.conf** com o comando **sudo /etc/resolv.conf**.
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ea081c01-5e01-42c4-9b0b-143979e922ce)
 
-Apague as duas linhas abaixo de **nameserver** e coloque o ip da maquina(10.0.2.15) no lugar do ip que esta escrito em nameserver e salve com o **CTRL + X** e **Y**.
+Apague as duas linhas abaixo de **nameserver** e coloque o ip da maquina(192.168.0.3) no lugar do ip que esta escrito em nameserver e salve com o **CTRL + X** e **Y**.
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8c535f27-f13a-4549-9eb3-310e0b5f68bc)
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2b1e5337-dbd3-4b9e-920c-151f95be7690)
 
 Agora entre no arquivo **hosts** com o comando **sudo /etc/hosts**
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c483761c-6a74-489d-93ca-ed190b1ac5f2)
 
-Abaixo do segundo ip, coloque o ip da maquina(10.0.2.15) e o endereço do servidor(www.matheustavares.com) e salve com o **CTRL + X** e **Y**.
+Abaixo do segundo ip, coloque o ip da maquina(192.168.0.3) e o endereço do servidor(www.matheustavares.com) e salve com o **CTRL + X** e **Y**.
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a18b24ce-0d0c-4fc5-883f-29de808dc2a3)
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/f6b8c2e6-616b-439f-a2b0-61e6da762ff4)
 
 Para verificar se funcionou, instale o links com o seguinte comando **sudo apt install links**.
 
