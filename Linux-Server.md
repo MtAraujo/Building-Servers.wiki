@@ -560,4 +560,126 @@ Agora você vai ver esta tela e confirmar que o SAMBA está funcionando.
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/58f3b257-2d61-4be9-99ec-c322c35de2aa)
 
+## Configurando o Servidor DHCP
+
+Para iniciar vamos configurar outra placa de rede que iremos utilizar para o Servidor DHCP, para isso desligue a máquina virtual, vá no virtualbox, clique nas configurações da máquina virtual e vá em **Network** e depois clique em **Adapter 2** e clique em **Enable Network Adapter** para ativar a placa de rede nova.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/52911431-6ada-4d45-89f3-5e879bdb4c97)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4974caea-1a39-49cb-9366-c671a78aa974)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/26debbf3-6498-4485-a556-290fff020a74)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/07593a22-7525-4b40-aa62-fd7560ed85a6)
+
+Em **Attached to:** escolha a NAT que vai ser a placa de rede que vamos utilizar e por fim clique em ok e inicie a máquina virtual.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/9b895331-7a49-47c3-a7f3-6796201c9395)
+
+Procure agora a nova placa de rede, com o comando **lshw > hw.exe** e depois **nano hw.exe** você vai ter um arquivo onde tem todo o 'hardware' da maquina virtual, procurando nele você vai achar a placa de rede nova para pegar o nome dela para podermos ativa-la.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/854a430e-82d0-49aa-b5fe-1ab362c150f4)
+
+Apertando **CTRL + W** você pode buscar algo específico no arquivo, então iremos pesquisar **ETHERNET** para procurar as placas de rede da maquina.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7b4a50b4-3879-4e4f-adc9-9ca238f2df4b)
+
+Essa que foi achada é a placa de rede que ja estavamos utilizando, so olhar o logical name **enp0s3** e veremos que ja utilizamos ela anteriormente, continue procurando. Descendo um pouco no arquivo encontramos uma placa de rede que não aparece no ifconfig, pegaremos o logical name dela **enp0s8** e ativaremos ela com o seguinte comando **ifconfig enp0s8 up**, pronto a placa de rede nova está ativa e aparecera no ifconfig.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/46602385-10cd-4ccd-b406-d09736b98542)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/31119927-d896-41b4-9bb5-03b62cf4af8c)
+
+Agora iremos configurar um endereço de ip fixo para essa nova placa de rede com o seguinte comando **ifconfig enp0s8 10.0.0.10 netmask 255.255.255.0**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/6aae1dc1-662f-43e8-9a15-1d8613dcd4aa)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/af2ce082-c61e-47d6-9827-f2fb1eedc95a)
+
+Agora instale o DHCP com o comando **sudo apt-get install isc-dhcp-server**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2073e1c9-75ef-486b-bf31-593611044a91)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/132533f6-2e40-4493-b6a8-415120640eb9)
+
+Agora entraremos no primeiro arquivo de configuração com o comando **sudo nano /etc/default/isc-dhcp-server**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b49cd71d-7ceb-441d-981a-d875bc3e2f97)
+
+Retire o comentário da terceira linha que é a **DHCPDv4_CONF=/etc/dhcp/dhcpd.conf**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/4f7b1ab0-6908-4457-9843-0da08b9aab64)
+
+Agora coloque o nome da placa de rede **enp0s8** na linha **INTERFACESv4=""** e comente a linha **INTERFACESv6=""** pois não vamos utiliza-la. Salve o arquivo e saia.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/6db0a58e-941f-427e-99d0-92591c8daba0)
+
+Agora entraremos em outro arquivo de configuração com o seguinte comando **sudo nano /etc/dhcp/dhcpd.conf**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/43f6c2dc-cf07-43e1-a24a-049b87d82203)
+
+Edite os seguintes pontos:
+
+option domain-name "matheustavares.com";
+
+option domain-name-servers 1.1.1.1, 9.9.9.9;
+
+default-lease-time 86400;
+
+max-lease-time 172800;
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7f2890a0-27ad-403c-ba06-b7ba7a53a047)
+
+Retire o comentário da linha **authoritative**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2fb493fc-6f91-4f4b-9e9f-044d7bce48af)
+
+Retire o comentário do trecho da imagem abaixo.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/d5c1938e-5abc-4a71-b887-32eaf6184dcc)
+
+E edite o trecho como a imagem abaixo.
+
+subnet 10.0.0.0 netmask 255.255.255.0 {
+  
+  range 10.0.0.50 10.0.0.200;
+
+  option domain-name-servers 1.1.1.1, 9.9.9.9;
+
+  option domain-name "matheustavares.com";
+
+  #option subnet-mask 255.255.255.224;
+  
+  option routers 10.0.0.10;
+
+  option broadcast-address 10.0.0.255;
+
+  default-lease-time 86400;
+
+  max-lease-time 172800;
+
+}
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/647a0080-2bc7-46b8-9d55-291902d856a6)
+
+Para deixar reservado o ip da impressora é só retirar o comentário do trecho da imagem abaixo.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/37e8465c-9a87-42de-a217-2304a51e8da3)
+
+E editar com as informações da sua impressora:
+
+hardware ethernet é o endereço MAC da sua impressora e o fixed-address é o ip dela(o ip da impressora tem que estar no range colocado anteriormente, o meu é do ip 10.0.0.50 ao ip 10.0.0.200 e o escolhido para a impressora foi o 10.0.0.99 dentro da range). Salve e saia do arquivo.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/656f1fb2-6fbb-4244-94f2-c184091a8556)
+
+Reinicie o servidor com o comando **/etc/init.d/isc-dhcp-server restart** e verifique se ele está funcionando com o comando **/etc/init.d/isc-dhcp-server status**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b047f228-e7d4-4caf-a2a5-75c7c4999063)
+
+## Instalando o SQUID
+
+Primeiro instalaremos os pacotes do squid com o seguinte comando **sudo apt install squid**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1ba55bf2-aa3f-43d0-baa7-7629098bd1fb)
+
 
