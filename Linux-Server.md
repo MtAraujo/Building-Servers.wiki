@@ -682,4 +682,84 @@ Primeiro instalaremos os pacotes do squid com o seguinte comando **sudo apt inst
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1ba55bf2-aa3f-43d0-baa7-7629098bd1fb)
 
+Faça um backup do arquivo de configuração utilizando o comando **cp /etc/squid/squid.conf /etc/squid/squid.conf.backup** e depois apague todo o conteudo do arquivo de configuração com o comando **echo 0 > /etc/squid/squid.conf**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/40e87ba1-99e7-4aee-9b8e-254fd26eee7b)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/f317a6a5-20a5-4fc8-8f4b-3980de41d9d6)
+
+Agora entre no arquivo de configuração com o comando **sudo nano /etc/squid/squid.conf** e apague o 0 que tem nele.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/5647dca5-cffc-4e77-a5c3-893d8430a076)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ed9d31e7-7ab2-4986-8dc3-57ee65c3e0f5)
+
+Insira o texto a seguir no arquivo, salve o arquivo e saia dele.
+
+http_port 3128 (intercept ou transparent)
+
+error_directory /usr/share/squid/errors/Portuguese
+
+cache_mem 1024 MB
+
+cache_mrg MatheusTavares
+
+#Importante.. ela define os arquivos e diretótios aonde ficarão a cache
+cache_dir ufs /var/spool/squid 10000 16 256
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c1286734-047b-4cf9-b3af-2084e06cf6e8)
+
+Agora iremos criar o diretorio para os arquivos cache com o comando **mkdir -p /var/spool/squid** e vamos configurar as permissões do diretório com o comando **chown www-data:www-data /var/spool/squid**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/051719b6-f4ef-4e2e-befc-286ddce5f5dc)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/9666c25e-b872-4bc2-b6d2-723030336a35)
+
+Agora volte ao arquivo de configuração do squid com o comando **sudo nano /etc/squid/squid.conf** e insira o seguinte texto
+
+maximum_object_size_in_memory 64 KB
+maximum_object_size 512 MB
+
+cache_swap_low 70
+cache_swap_high 95
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/41b3f9a3-9337-4e63-886b-6101d239ef49)
+
+Agora insira as linha de configuração dos logs
+
+#Log dos acessos
+
+access_log daemon:/var/log/squid/access.log squid
+
+#Log da Cache (arquivos)
+
+cache_log /var/log/squid/cache.log
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/358d6fd8-8d9d-4231-a09b-e9ba00cfc14d)
+
+Agora iremos inserir as regras de rede
+
+#Regras da Rede
+
+acl localnet src 192.168.1.0/24
+
+#http
+
+acl Safe_ports port 80 
+
+#ftp
+
+acl Safe_ports port 21 
+
+#https
+
+acl Safe_ports port 443
+
+acl CONNECT method CONNECT
+
+http_access deny !Safe_ports
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/553a43f4-21ab-4e5a-a45a-426fa9446138)
+
+Agora iremos inserir as configurações de sites proibidos
 
