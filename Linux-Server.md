@@ -814,4 +814,128 @@ Pronto o SQUID foi instalado com sucesso!
 
 ## Conteúdo Bônus: IPSEC
 
+Para utilizarmos o IPSEC precisaremos de outra maquina virtual, para isso feche a máquina virtual e clique com o botão direito na máquina virtual que estavamos utilizando até agora no virtual box e clone ela.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/5ab0ff6b-38a1-486e-ad1a-b6e0ba0461d2)
+
+Agora temos duas máquinas virtuais e poderemos utilizar o IPSEC. Abra as duas e vamos iniciar configurando a máquina virtual original. Comece instalando o stronsgwan com o comando **sudo apt install strongswan**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a85a7547-1610-4eb7-86df-1a6e1cb0f62a)
+
+Crie um backup das configurações do IPSEC com o comando **cd  /etc** e **cp /ipsec.conf cp /etc/ipsec.conf.backup**. Agora entre no arquivo de configuração com o comando **sudo nano ipsec.conf**, apague tudo no arquivo e insira o seguinte texto
+
+config setup
+
+        charondebug="all"
+
+        strictcrlpolicy=yes
+
+        uniqueids = no
+
+conn %default
+
+conn Servidor01para02
+
+        authby=secret
+
+        auto=route
+
+        keyexchange=ike
+
+        left=192.168.0.3 (Coloque o ip da máquina original aqui)
+
+        right=192.168.0.8 (Coloque o ip da máquina clone aqui "use o ifconfig no clone para saber o ip")
+
+        type=transport
+
+        esp=aes256-sha2_256!
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2c587786-52d5-4877-8d49-da35d0807403)
+
+Salve e saia do arquivo. Agora configuraremos o arquivo de senha, entre nele com o comando **sudo nano /etc/ipsec.secrets**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/b3b842f8-3a0f-4554-8a36-a6cd3b9340a4)
+
+Insira o texto no arquivo
+
+192.168.0.3(ip da máquina original) 192.168.0.8(ip da máquina clone) : PSK "insira a senha de sua preferência aqui"
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c8bb99d0-b48e-4a7d-93b8-33017e9a3d69)
+
+Agora reinicie o IPSEC com o comando **ipsec restart** e use o comando **ipsec status** para verificar se ele está funcionando.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ca9e4c9a-65c2-4903-9783-c6100420deb1)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/08a330ed-de5d-4fbc-83ed-1159cf262008)
+
+Agora iremos para a máquina clone seguindo os mesmos passos e modificando apenas as configurações específicas de cada máquina. 
+
+1 - Instale o strongswan.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/26bfcc19-11ad-46bf-b654-fc959825b90a)
+
+2 - Faça o backup do arquivo de configuração e depois edite ele.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/504bc330-bdb9-4665-8746-86a97cfd07b8)
+
+3 - Insira o seguinte texto no arquivo.
+
+config setup
+
+   charondebug="all"
+
+   strictcrlpolicy=yes
+
+   uniqueids = no
+
+conn %default
+conn Servidor02para01
+
+   authby=secret
+
+   auto=route
+
+   keyexchange=ike
+
+   left=192.168.0.8(ip da máquina clone)
+
+   right=192.168.0.3(ip da máquina original)
+
+   type=transport
+
+     esp=aes256-sha2_256!
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/adce6747-587a-4c72-b309-eb81b16fdd9a)
+
+4 - Salve e saia.
+
+5 - Agora entre no arquivo de senha
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/dc612498-db67-411a-9615-289e2dc392d4)
+
+6 - Coloque o seguinte texto
+
+192.168.0.8 192.168.0.3 : PSK "insira a senha de sua preferência aqui"
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/7b7f7d51-0530-4216-9212-f4566e27988b)
+
+7 - Reinicie o IPSEC
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a0d1f763-090d-48df-87fa-31da204aa2db)
+
+8 - Verifique o status
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/a28fd995-f455-410e-887b-380a1f9cf245)
+
+### Testando o IPSEC com as duas máquinas
+
+Utilize o comando **ping -s 4048 192.168.0.8** na máquina original para verificar se o IPSEC está funcionando.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/5795877d-ba44-4c14-b437-d7161bf8694b)
+
+Está funcionando
+
+
+
+
 
