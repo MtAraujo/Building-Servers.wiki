@@ -310,7 +310,7 @@ Utilize o comando **sudo /etc/init.d/named status** para verificar o status do s
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ce693486-d82a-4419-9bb4-fe660a742c7c)
 
-Agora entre no arquivo **resolv.conf** com o comando **sudo /etc/resolv.conf**.
+Agora entre no arquivo **resolv.conf** com o comando **sudo nano /etc/resolv.conf**.
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ea081c01-5e01-42c4-9b0b-143979e922ce)
 
@@ -318,7 +318,7 @@ Apague as duas linhas abaixo de **nameserver** e coloque o ip da maquina(192.168
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/2b1e5337-dbd3-4b9e-920c-151f95be7690)
 
-Agora entre no arquivo **hosts** com o comando **sudo /etc/hosts**
+Agora entre no arquivo **hosts** com o comando **sudo nano /etc/hosts**
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c483761c-6a74-489d-93ca-ed190b1ac5f2)
 
@@ -696,7 +696,7 @@ Agora entre no arquivo de configuração com o comando **sudo nano /etc/squid/sq
 
 Insira o texto a seguir no arquivo, salve o arquivo e saia dele.
 
-http_port 3128 (intercept ou transparent)
+http_port 3128
 
 error_directory /usr/share/squid/errors/Portuguese
 
@@ -707,7 +707,7 @@ cache_mrg MatheusTavares
 #Importante.. ela define os arquivos e diretótios aonde ficarão a cache
 cache_dir ufs /var/spool/squid 10000 16 256
 
-![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/c1286734-047b-4cf9-b3af-2084e06cf6e8)
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/28a09539-e240-4696-b97e-82a7a506c69d)
 
 Agora iremos criar o diretorio para os arquivos cache com o comando **mkdir -p /var/spool/squid** e vamos configurar as permissões do diretório com o comando **chown www-data:www-data /var/spool/squid**.
 
@@ -761,5 +761,57 @@ http_access deny !Safe_ports
 
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/553a43f4-21ab-4e5a-a45a-426fa9446138)
 
-Agora iremos inserir as configurações de sites proibidos
+Agora iremos inserir as configurações de sites proibidos com a seguinte configuração, insira ela no arquivo de configuração. Salve o arquivo e saia.
+
+acl sitesproibidos url_regex -i "/etc/squid/sitesproibidos"
+
+http_access deny localnet sitesproibidos
+
+http_access allow localnet
+
+http_access allow all
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/8ef8058b-7ac0-4eba-8354-668af133e00c)
+
+Agora iremos criar o arquivo com os sites proibidos com esse comando **sudo nano /etc/squid/sitesproibidos**. Após criar o arquivo insira palavras relacionadas aos sites que você quer proibir o acesso no servidor linux. Se quiser usar uma lista você pode pegar neste link [Lista de sites para bloquear GIT](https://github.com/blocklistproject/Lists).
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/f771a2e6-7bb4-4ee0-9e3b-d2a2d5db5dfe)
+
+Utilizei uma lista genérica para bloquear em um possivel servidor empresarial. Teste se o squid foi configurado corretamente com o comando ****
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/dd9b862c-b408-47a2-9120-8bf164f6e7c0)
+
+Agora iremos compartilhar a internet entra as placas de rede e mandar para o SQUID. Primeiro utilize esse comando **echo 1 > /proc/sys/net/ipv4/ip_forward** depois use o comando **iptables -t nat -A POSTROUTING -o enp0s3 -s 192.168.0.3 -j MASQUERADE**(troque o ip **192.168.0.3** e a interface de rede **enp0s3** por informações da sua máquina) agora enviaremos para o SQUID com o comando **iptables -t nat -A PREROUTING -p tcp --dport 80 -j
+REDIRECT --to-port 3128**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/131b2722-6128-4c7c-a764-1014d1f5b8eb)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/ef669dcd-c199-42dd-892a-72f801479a9b)
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/99ab2ce4-794c-4cae-9874-3c5c89d0f54a)
+
+Pare o serviço do SQUID com o comando **/etc/init.d/squid stop**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/1e157b33-f32d-45e0-9ac9-29dbd90609bb)
+
+Mate o serviço do SQUID com o comando **squid -k shutdown**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/e9499d60-aca8-45ba-b0c8-ac1481d36f49)
+
+Vá no diretório spool com o comando **cd /var/spool** e dê permissão para o diretório squid com o comando **chmod 777 -R squid**.
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/aa104a5f-4363-4e02-81c8-c99d9a65a3b9)
+
+E utilize o comando **squid -z** para criar o cache
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/35113f7e-79f0-46bb-8c72-a2d2290f020d)
+
+Agora inicie o serviço do squid com o comando **/etc/init.d/squid start** e verifique se ele está funcionando com o **/etc/init.d/squid status**
+
+![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/53a5bc5d-3eb1-4880-9c3e-bad975dca952)
+
+Pronto o SQUID foi instalado com sucesso!
+
+## Conteúdo Bônus: IPSEC
+
 
