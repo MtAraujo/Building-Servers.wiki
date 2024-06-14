@@ -479,16 +479,3 @@ O assistente verificará se há pré-requisitos atendidos. Após a verificação
 ![image](https://github.com/MtAraujo/Building-Servers/assets/70243609/75df7167-1559-4582-8db3-c336342be980)
 
 Após a conclusão da instalação, o servidor será reiniciado automaticamente.
-
-## Configurando o Acesso do Cliente
-
-No cliente, abra "Configurações de Rede" e configure um endereço IP estático na mesma sub-rede do servidor AD DS. Configure o DNS preferencial para o endereço IP do servidor AD DS.
-
-No cliente, abra **Painel de Controle** > **Sistema e Segurança** > **Sistema**. Clique em **Advanced system settings** no painel esquerdo. Na aba **Computer Name**, clique em **Change**.
-
-Selecione **Domain** e insira o nome do domínio que você configurou. Clique em **OK**.
-
-Quando solicitado, insira as credenciais de um usuário com permissões para adicionar computadores ao domínio (geralmente, um administrador de domínio).
-Clique em **OK**.
-
-Após ingressar no domínio, reinicie o computador cliente.
